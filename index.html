@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#191A1D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NIKKE 勝利女神：妮姬 — SITE GUIDE 綜合攻略與方舟資料庫</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= Sticky Header ================= -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <button class="header-back-btn" id="headerBackBtn" onclick="window.nikkeGoBack()" title="返回上一頁" style="display:none">← 返回</button>
+        <div class="brand" onclick="window.nikkeNav('home')">
+          <div class="brand-mark">NIKKE</div>
+          <div class="brand-text">
+            <span class="brand-title">勝利女神：妮姬</span>
+            <span class="brand-sub">SITE GUIDE // ARK DATABASE</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-page="home"><span class="nav-num">01</span>首頁</button>
+        <button class="nav-btn" data-page="training"><span class="nav-num">02</span>指揮官訓練中心</button>
+        <button class="nav-btn" data-page="command"><span class="nav-num">03</span>作戰指揮室</button>
+        <button class="nav-btn" data-page="archives"><span class="nav-num">04</span>方舟機密檔案</button>
+        <button class="nav-search-btn" onclick="window.nikkeJumpDex()">🔍 全角色圖鑑 (230)</button>
+      </nav>
+
+      <div class="mobile-header-actions">
+        <button class="nav-search-btn" style="padding:6px 10px;font-size:12px" onclick="window.nikkeJumpDex()">🔍 圖鑑</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="選單">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 01 首頁 ================= -->
+  <section class="page-section active" id="page-home">
+    <div class="container">
+
+      <!-- 主視覺 Hero -->
+      <div class="hero-banner">
+        <div class="hero-left">
+          <div class="hero-kicker">● GODDESS OF VICTORY : NIKKE // 繁體中文綜合攻略站</div>
+          <h1 class="hero-title">為了奪回地表的榮耀，<br />指揮官的<span class="hl">全方位戰術資料庫</span></h1>
+          <p class="hero-lead">
+            從新手開荒訓練、230 位妮姬完整繁中技能與高畫質立繪圖鑑，到最新版本強度榜、5 人智慧配隊模擬器與方舟機密世界觀時間線，一站掌握所有情報。
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="window.nikkeNav('training')">02 進入指揮官訓練中心 →</button>
+            <button class="btn-ghost" onclick="window.nikkeNav('command', 'stages')">03 查閱關卡詳細資訊</button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <span class="metric-num" id="metricTotal">230</span>
+              <span class="metric-label">收錄妮姬總數</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num" id="metricSSR">201</span>
+              <span class="metric-label">SSR 精銳角色</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num" id="metricImages">672</span>
+              <span class="metric-label">高清立繪與頭像</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">04</span>
+              <span class="metric-label">核心情報模組</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-stage" id="heroStage" title="點擊檢視角色詳細資料">
+            <img id="heroStageImg" src="" alt="精選妮姬立繪" />
+            <div class="hero-char-badge">
+              <div>
+                <div id="heroCharName" style="font-weight:900;font-size:16px">載入中...</div>
+                <div id="heroCharMeta" style="font-size:12px;color:#B8C4D9"></div>
+              </div>
+              <span id="heroCharRating" style="font-size:12px;font-weight:800;color:#FFB4A2"></span>
+            </div>
+          </div>
+          <div class="hero-switcher" id="heroSwitcher"></div>
+        </div>
+      </div>
+
+      <!-- OUR MISSION 目標群體（呼應需求圖 1） -->
+      <div class="sg-header">
+        <div class="sg-dots"><span></span><span></span><span></span></div>
+        <div class="sg-title-row">
+          <div class="sg-pill">OUR MISSION</div>
+          <div class="sg-subtitle">目標群體</div>
+        </div>
+        <p class="sg-desc">無論你是剛報到的新任指揮官、追求單突頂分的資深玩家，或單純熱愛末世史詩的劇情受眾，都能在這裡快速找到專屬入口。</p>
+      </div>
+
+      <div class="mission-grid">
+        <!-- 01 新手玩家 -->
+        <article class="mission-card" onclick="window.nikkeNav('training', 'guide')">
+          <div class="mission-visual">
+            <img src="images/card/拉毗_rapi_card.webp" alt="拉毗" />
+            <img src="images/card/阿妮斯_anis_card.webp" alt="阿妮斯" />
+            <img src="images/card/尼恩_neon_card.webp" alt="尼恩" />
+            <div class="mission-visual-overlay">
+              <span class="mission-chip">NEW COMMANDER</span>
+              <span style="font-size:11px;color:#F4F4F2;font-weight:700">反擊部隊導引</span>
+            </div>
+          </div>
+          <div class="mission-body">
+            <div class="mission-head">
+              <span class="mission-num">01</span>
+              <span class="mission-title">新手玩家</span>
+            </div>
+            <p class="mission-desc">提供基礎玩法入門指南，開荒知識。</p>
+            <div class="mission-tags">
+              <span class="mini-tag">爆裂 I→II→III</span>
+              <span class="mini-tag">屬性克制</span>
+              <span class="mini-tag">160 同步器</span>
+            </div>
+            <span class="guide-cta">前往新手入門指南 →</span>
+          </div>
+        </article>
+
+        <!-- 02 資深玩家 -->
+        <article class="mission-card" onclick="window.nikkeNav('command', 'pulls')">
+          <div class="mission-visual">
+            <img src="images/card/皇冠_crown_card.webp" alt="皇冠" />
+            <img src="images/card/瑪麗安_女王_marian-queen_card.webp" alt="瑪麗安：女王" />
+            <img src="images/card/灰姑娘_琉璃波光_cinderella-crystal-wave_card.webp" alt="灰姑娘：琉璃波光" />
+            <div class="mission-visual-overlay">
+              <span class="mission-chip">VETERAN META</span>
+              <span style="font-size:11px;color:#F4F4F2;font-weight:700">高難作戰與抽卡規劃</span>
+            </div>
+          </div>
+          <div class="mission-body">
+            <div class="mission-head">
+              <span class="mission-num">02</span>
+              <span class="mission-title">資深玩家</span>
+            </div>
+            <p class="mission-desc">提供當前角色強度分析，卡池規劃抽取建議，圖鑑，最難關最佳搭配等資料。</p>
+            <div class="mission-tags">
+              <span class="mini-tag">SSS 強度榜</span>
+              <span class="mini-tag">卡池金票規劃</span>
+              <span class="mini-tag">5人配隊模擬</span>
+            </div>
+            <span class="guide-cta">進入作戰指揮室與卡池規劃 →</span>
+          </div>
+        </article>
+
+        <!-- 03 遊戲敘事受眾 -->
+        <article class="mission-card" onclick="window.nikkeNav('archives', 'storyguide')">
+          <div class="mission-visual">
+            <img src="images/card/小紅帽_red-hood_card.webp" alt="小紅帽" />
+            <img src="images/card/桃樂絲_dorothy_card.webp" alt="桃樂絲" />
+            <img src="images/card/灰姑娘_cinderella_card.webp" alt="灰姑娘" />
+            <div class="mission-visual-overlay">
+              <span class="mission-chip">STORY &amp; LORE</span>
+              <span style="font-size:11px;color:#F4F4F2;font-weight:700">非玩家也能輕鬆重溫</span>
+            </div>
+          </div>
+          <div class="mission-body">
+            <div class="mission-head">
+              <span class="mission-num">03</span>
+              <span class="mission-title">遊戲敘事受眾</span>
+            </div>
+            <p class="mission-desc">提供劇情與內容串聯解析，給僅對劇情感興趣的玩家或非玩家，一個方便觀看或重溫劇情的板塊。</p>
+            <div class="mission-tags">
+              <span class="mini-tag">劇情串聯順序</span>
+              <span class="mini-tag">歷史時間線</span>
+              <span class="mini-tag">繁中機密背景</span>
+            </div>
+            <span class="guide-cta">開啟劇情串聯與方舟檔案 →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- SITE GUIDE 網頁架構 01 ~ 04（忠實呼應設計圖） -->
+      <div class="sg-header">
+        <div class="sg-dots"><span></span><span></span><span></span></div>
+        <div class="sg-title-row">
+          <div class="sg-pill">SITE GUIDE</div>
+          <div class="sg-subtitle">網頁架構</div>
+        </div>
+        <p class="sg-desc">點擊下方任一模組卡片，立即前往對應專區瀏覽攻略、配隊工具或方舟世界觀檔案。</p>
+      </div>
+
+      <div class="site-guide-grid">
+        <!-- 01 首頁 -->
+        <article class="guide-card" onclick="window.nikkeJumpDex()">
+          <div class="guide-visual logo-card">
+            <div class="nikke-logo-square">
+              <div class="big">NIKKE</div>
+              <div class="small">GODDESS OF VICTORY</div>
+            </div>
+            <div class="emblem-strip">
+              <span>極樂</span><span>米西</span><span>泰特</span><span>朝聖</span><span>反常</span>
+            </div>
+          </div>
+          <div class="guide-body">
+            <div class="guide-heading">
+              <span class="guide-num">01</span>
+              <span class="guide-name">首頁</span>
+            </div>
+            <p class="guide-desc">主視覺與快速導覽</p>
+            <span class="guide-cta">開啟 230 角色圖鑑 →</span>
+          </div>
+        </article>
+
+        <!-- 02 指揮官訓練中心 -->
+        <article class="guide-card" onclick="window.nikkeNav('training', 'guide')">
+          <div class="guide-visual">
+            <img class="cover-img" src="images/card/拉毗_小紅帽_rapi-red-hood_card.webp" alt="指揮官訓練中心" />
+            <div class="hud-overlay">
+              <span class="hud-tag">ROOKIE TRAINING // BASICS</span>
+            </div>
+          </div>
+          <div class="guide-body">
+            <div class="guide-heading">
+              <span class="guide-num">02</span>
+              <span class="guide-name">指揮官訓練中心</span>
+            </div>
+            <p class="guide-desc">新手入門資訊與遊戲玩法</p>
+            <span class="guide-cta">開始新手訓練 →</span>
+          </div>
+        </article>
+
+        <!-- 03 作戰指揮室 -->
+        <article class="guide-card" onclick="window.nikkeNav('command', 'tier')">
+          <div class="guide-visual">
+            <img class="cover-img" src="images/card/艾可希雅_exia_card.webp" alt="作戰指揮室" />
+            <div class="hud-overlay">
+              <span class="hud-tag">COMMAND ROOM // META TIER</span>
+            </div>
+          </div>
+          <div class="guide-body">
+            <div class="guide-heading">
+              <span class="guide-num">03</span>
+              <span class="guide-name">作戰指揮室</span>
+            </div>
+            <p class="guide-desc">進階版本研究，強度榜，關卡建議配置</p>
+            <span class="guide-cta">進入作戰指揮室 →</span>
+          </div>
+        </article>
+
+        <!-- 04 方舟機密檔案 -->
+        <article class="guide-card" onclick="window.nikkeNav('archives', 'world')">
+          <div class="guide-visual tablet-card">
+            <div class="mini-tablet">
+              <div class="mini-tablet-stamp">TOP SECRET</div>
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <polygon points="32,4 38,24 58,32 38,40 32,60 26,40 6,32 26,24" fill="#2A2826" stroke="#D84828" stroke-width="2"/>
+                <circle cx="32" cy="32" r="7" fill="#D84828"/>
+              </svg>
+              <div class="mini-tablet-lines">
+                <span style="width:92%"></span>
+                <span style="width:76%"></span>
+                <span style="width:84%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="guide-body">
+            <div class="guide-heading">
+              <span class="guide-num">04</span>
+              <span class="guide-name">方舟機密檔案</span>
+            </div>
+            <p class="guide-desc">主線與活動故事記錄，時間線整理，世界觀和歷史事件</p>
+            <span class="guide-cta">查閱機密檔案 →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 版本焦點強角速覽 -->
+      <div class="section-subhead">
+        <h2>版本焦點精銳妮姬（SSS / SS 精選）</h2>
+        <button class="btn-outline" onclick="window.nikkeNav('command', 'tier')">檢視完整強度榜 →</button>
+      </div>
+      <div class="spotlight-grid" id="homeSpotlight"></div>
+
+      <!-- COLOR CONFIGURATION 視覺色彩規範（軍事・末世・破碎感） -->
+      <div class="palette-strip">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px">
+          <div style="font-weight:900;font-size:15px;color:var(--obsidian);letter-spacing:1px">COLOR CONFIGURATION // 視覺色彩系統（軍事・末世・破碎感）</div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--crimson);font-weight:800">NIKKE DESIGN SPEC</span>
+        </div>
+        <div class="palette-grid">
+          <div class="swatch-item">
+            <div class="swatch-chip" style="background:#F4F4F2"></div>
+            <div>
+              <div style="font-weight:900;font-size:13px">極地白 <span style="font-family:var(--font-mono);color:var(--crimson)">#F4F4F2</span></div>
+              <div style="font-size:11.5px;color:var(--ink-secondary)">最底背景、深底閱讀字與圖標</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-chip" style="background:#191A1D"></div>
+            <div>
+              <div style="font-weight:900;font-size:13px">黑曜黑 <span style="font-family:var(--font-mono);color:var(--crimson)">#191A1D</span></div>
+              <div style="font-size:11.5px;color:var(--ink-secondary)">導航列標題、軍事深色與主文字</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-chip" style="background:#B5122A"></div>
+            <div>
+              <div style="font-weight:900;font-size:13px">緋紅色 <span style="font-family:var(--font-mono);color:var(--crimson)">#B5122A</span></div>
+              <div style="font-size:11.5px;color:var(--ink-secondary)">UX 按鈕與重要焦點警戒指引</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-chip" style="background:#D9DADD"></div>
+            <div>
+              <div style="font-weight:900;font-size:13px">鐵灰色 <span style="font-family:var(--font-mono);color:var(--crimson)">#D9DADD</span></div>
+              <div style="font-size:11.5px;color:var(--ink-secondary)">卡面背景、次級資訊與工業層次</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 02 指揮官訓練中心 ================= -->
+  <section class="page-section" id="page-training">
+    <div class="container">
+      <div class="page-back-bar">
+        <button class="page-back-btn" onclick="window.nikkeGoBack()">← <span class="back-label">返回上一頁</span></button>
+      </div>
+      <div class="sg-header">
+        <div class="sg-dots"><span></span><span></span><span></span></div>
+        <div class="sg-title-row">
+          <div class="sg-pill">02 TRAINING CENTER</div>
+          <div class="sg-subtitle">指揮官訓練中心</div>
+        </div>
+        <p class="sg-desc">新手入門必看指南、戰鬥爆裂與屬性克制機制教學，並內建全部 230 位妮姬的完整繁體中文角色圖鑑。</p>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tab="guide">新手入門指南</button>
+        <button class="sub-tab" data-tab="mechanics">爆裂・屬性・武器機制</button>
+        <button class="sub-tab" data-tab="dex">全角色圖鑑 (230)</button>
+      </div>
+
+      <!-- Sub-panel 1: 新手入門指南 -->
+      <div class="sub-panel" data-panel="guide">
+        <div class="grid-2" id="trainingStepsGrid"></div>
+
+        <div class="section-subhead">
+          <h2>五大企業與勢力總覽</h2>
+        </div>
+        <div class="grid-5" id="mfrGrid"></div>
+
+        <div class="section-subhead">
+          <h2>三大職業定位</h2>
+        </div>
+        <div class="grid-3">
+          <div class="paper-card">
+            <span class="step-badge">ATTACKER</span>
+            <h3 style="margin:4px 0 8px">火力型</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary)">擁有最高基礎攻擊力面板與倍率技能，是隊伍主要傷害來源，通常配置於爆裂 III（B3）位置。</p>
+          </div>
+          <div class="paper-card">
+            <span class="step-badge">DEFENDER</span>
+            <h3 style="margin:4px 0 8px">防禦型</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary)">具備高體力、挑釁、無敵、護盾或分攤傷害等保護能力（如皇冠、諾雅、牡丹），大幅提高高難關卡容錯率。</p>
+          </div>
+          <div class="paper-card">
+            <span class="step-badge">SUPPORTER</span>
+            <h3 style="margin:4px 0 8px">輔助型</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary)">提供攻擊力增益、減少爆裂冷卻、裝彈加速、掩體修復與回血（如麗塔、小美人魚、娜嘉），決定隊伍輸出上限。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 2: 戰鬥機制 -->
+      <div class="sub-panel" data-panel="mechanics" style="display:none">
+        <div class="paper-card" style="margin-bottom:24px">
+          <h3 style="margin:0 0 6px;font-size:20px;font-weight:900">爆裂系統循環（Burst I → II → III）</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary)">透過武器命中萊徹積累右側爆裂槽達 100% 後，依序點擊 I → II → III 進入 10 秒「全爆裂時間」，全隊傷害提升並鎖定指揮官準心目標！</p>
+          <div class="burst-flow">
+            <div class="burst-step">
+              <span class="burst-tag">BURST I（階段一）</span>
+              <h4 style="margin:4px 0 6px">啟動與減冷卻核心</h4>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">負責啟動全爆裂循環，首選 20 秒冷卻＋減少隊友爆裂冷卻的角色（麗塔、小美人魚、阿妮斯：超級巨星、露姬）。</p>
+            </div>
+            <div class="burst-step">
+              <span class="burst-tag">BURST II（階段二）</span>
+              <h4 style="margin:4px 0 6px">攻防增幅與生存軸心</h4>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">承上啟下提供高額增傷、護盾或回血（皇冠、娜嘉、格拉維、女僕雙輔、布蘭兒）。標準隊形只需 1 名 20 秒 B2。</p>
+            </div>
+            <div class="burst-step">
+              <span class="burst-tag">BURST III（階段三）</span>
+              <h4 style="margin:4px 0 6px">主力爆發與收割</h4>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">爆裂冷卻皆為 40 秒，因此隊伍至少配置 2 名 B3 輪流開啟大招；第三名 B3 可擔任不開大的「軸外輔助/補傷角」。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-card" style="margin-bottom:24px">
+          <h3 style="margin:0 0 6px;font-size:20px;font-weight:900">互動式屬性（代碼）克制循環</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary)">點擊任一屬性節點，查看克制關係與該屬性頂尖代表妮姬：</p>
+          <div class="elem-cycle" id="elemCycle"></div>
+          <div id="elemDetail" style="background:var(--bg-cream);border:1px solid var(--border-warm);border-radius:14px;padding:18px"></div>
+        </div>
+
+        <div class="paper-card" style="overflow-x:auto">
+          <h3 style="margin:0 0 14px;font-size:20px;font-weight:900">六大武器特性與充能比較</h3>
+          <table class="weapon-table">
+            <thead>
+              <tr>
+                <th>武器類型</th>
+                <th>優勢射程</th>
+                <th>爆裂充能</th>
+                <th>實戰優勢</th>
+                <th>使用注意</th>
+              </tr>
+            </thead>
+            <tbody id="weaponTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-panel 3: 全角色圖鑑 (230) -->
+      <div class="sub-panel" data-panel="dex" style="display:none">
+        <div class="dex-toolbar">
+          <input type="search" id="dexSearch" placeholder="搜尋妮姬繁中/英/日/韓名、部隊或技能關鍵字..." />
+          <select id="dexRarity"><option value="">全部稀有度</option><option>SSR</option><option>SR</option><option>R</option></select>
+          <select id="dexMfr"><option value="">全部企業</option><option>極樂淨土</option><option>米西利斯</option><option>泰特拉</option><option>朝聖者</option><option>反常</option></select>
+          <select id="dexElem"><option value="">全部屬性</option><option>燃燒</option><option>水冷</option><option>風壓</option><option>電擊</option><option>鐵甲</option></select>
+          <select id="dexClass"><option value="">全部職業</option><option>火力型</option><option>防禦型</option><option>輔助型</option></select>
+          <select id="dexBurst"><option value="">全部爆裂</option><option value="1">爆裂 I</option><option value="2">爆裂 II</option><option value="3">爆裂 III</option><option value="All">全階段</option></select>
+          <select id="dexWeapon"><option value="">全部武器</option><option value="AR">步槍 AR</option><option value="SMG">衝鋒槍 SMG</option><option value="SG">霰彈槍 SG</option><option value="SR">狙擊槍 SR</option><option value="MG">機槍 MG</option><option value="RL">發射器 RL</option></select>
+          <button class="btn-outline active" data-dex-mode="card">卡片</button>
+          <button class="btn-outline" data-dex-mode="full">立繪</button>
+          <button class="btn-outline" data-dex-mode="avatar">頭像</button>
+          <button class="btn-outline" id="dexReset">重設</button>
+        </div>
+        <div style="margin-bottom:12px;font-size:13px;font-weight:700;color:var(--ink-muted)" id="dexCount"></div>
+        <div class="dex-grid" id="dexGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 03 作戰指揮室 ================= -->
+  <section class="page-section" id="page-command">
+    <div class="container">
+      <div class="page-back-bar">
+        <button class="page-back-btn" onclick="window.nikkeGoBack()">← <span class="back-label">返回上一頁</span></button>
+      </div>
+      <div class="sg-header">
+        <div class="sg-dots"><span></span><span></span><span></span></div>
+        <div class="sg-title-row">
+          <div class="sg-pill">03 COMMAND ROOM</div>
+          <div class="sg-subtitle">作戰指揮室</div>
+        </div>
+        <p class="sg-desc">進階版本研究、基於 Prydwen 最新數據的全角色三模式強度榜、5 人互動配隊模擬器與各模式關卡建議陣容。</p>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tab="tier">版本強度榜 Tier List</button>
+        <button class="sub-tab" data-tab="stages">關卡詳細資訊</button>
+        <button class="sub-tab" data-tab="pulls">卡池規劃與抽取建議</button>
+        <button class="sub-tab" data-tab="builder">5 人互動配隊模擬器</button>
+        <button class="sub-tab" data-tab="teams">關卡建議配置</button>
+        <button class="sub-tab" data-tab="research">進階版本研究</button>
+      </div>
+
+      <!-- Sub-panel 1: Tier List -->
+      <div class="sub-panel" data-panel="tier">
+        <div class="command-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:#7DD3FC;letter-spacing:1.5px">LIVE TIER EVALUATION // 230 UNITS</div>
+            <h3 style="margin:4px 0 0;font-size:20px">切換作戰模式檢視最新 SSS – F 強度排名</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-primary" data-tier-mode="story">劇情推圖 Story</button>
+            <button class="btn-ghost" data-tier-mode="boss">單人突襲 Boss</button>
+            <button class="btn-ghost" data-tier-mode="pvp">競技場 PvP</button>
+          </div>
+        </div>
+
+        <div class="dex-toolbar">
+          <input type="search" id="tierSearch" placeholder="篩選榜單角色名稱或部隊..." />
+          <select id="tierBurst"><option value="">全部爆裂階段</option><option value="1">爆裂 I</option><option value="2">爆裂 II</option><option value="3">爆裂 III</option><option value="All">全階段</option></select>
+          <select id="tierElem"><option value="">全部屬性</option><option>燃燒</option><option>水冷</option><option>風壓</option><option>電擊</option><option>鐵甲</option></select>
+          <select id="tierMfr"><option value="">全部企業</option><option>極樂淨土</option><option>米西利斯</option><option>泰特拉</option><option>朝聖者</option><option>反常</option></select>
+        </div>
+
+        <div id="tierContainer"></div>
+      </div>
+
+      <!-- Sub-panel: 關卡詳細資訊 -->
+      <div class="sub-panel" data-panel="stages" style="display:none">
+        <div class="command-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:#FF556E;letter-spacing:1.5px">STAGE &amp; BOSS TACTICAL DATABASE</div>
+            <h3 style="margin:4px 0 0;font-size:20px">主線卡點 Boss・異常／特殊攔截戰・企業塔與終局關卡詳解</h3>
+          </div>
+          <button class="btn-primary" onclick="window.nikkeNav('command', 'builder')">前往 5 人配隊模擬器 →</button>
+        </div>
+
+        <div class="dex-toolbar">
+          <input type="search" id="stageSearch" placeholder="搜尋關卡編號、Boss 名稱或掉落部位（例：母鯨、21-32、克拉肯、鏡容器、頭盔）..." />
+          <select id="stageMode">
+            <option value="">全部關卡模式</option>
+            <option value="主線戰役">主線戰役卡點</option>
+            <option value="異常個體攔截戰">異常個體攔截戰 (T9M)</option>
+            <option value="特殊個體攔截戰">特殊個體攔截戰 (中期)</option>
+          </select>
+          <select id="stageElem">
+            <option value="">全部弱點屬性</option>
+            <option value="燃燒">弱點：燃燒</option>
+            <option value="水冷">弱點：水冷</option>
+            <option value="風壓">弱點：風壓</option>
+            <option value="電擊">弱點：電擊</option>
+            <option value="鐵甲">弱點：鐵甲</option>
+          </select>
+          <button class="btn-outline" id="stageReset">重設</button>
+        </div>
+
+        <div style="margin-bottom:12px;font-size:13px;font-weight:700;color:var(--ink-muted)" id="stageCount"></div>
+        <div class="stage-grid" id="stageCardsGrid"></div>
+
+        <!-- 無限之塔 & 企業塔排程與關卡類型 -->
+        <div class="section-subhead">
+          <h2>無限之塔 &amp; 四大企業塔開放排程與關卡類型</h2>
+        </div>
+        <div class="grid-3" id="towerTypesGrid" style="margin-bottom:20px"></div>
+        <div class="paper-card" style="overflow-x:auto;margin-bottom:28px">
+          <table class="weapon-table">
+            <thead>
+              <tr>
+                <th style="width:90px">星期</th>
+                <th style="width:240px">開放企業塔</th>
+                <th>爬塔核心陣容與注意事項</th>
+              </tr>
+            </thead>
+            <tbody id="towerScheduleBody"></tbody>
+          </table>
+        </div>
+
+        <!-- 模擬室超頻 / 迷失地區 / 單人突襲 -->
+        <div class="section-subhead">
+          <h2>模擬室超頻（OC 25）・迷失地區・單人突襲 關卡機制指南</h2>
+        </div>
+        <div class="grid-3" id="endgameModesGrid"></div>
+      </div>
+
+      <!-- Sub-panel: 卡池規劃與抽取建議 -->
+      <div class="sub-panel" data-panel="pulls" style="display:none">
+        <div class="grid-3" id="pullRulesGrid" style="margin-bottom:24px"></div>
+
+        <!-- 互動資源與金票規劃計算器 -->
+        <div class="squad-builder" style="margin-bottom:24px">
+          <div style="font-family:var(--font-mono);font-size:12px;color:#FF556E;letter-spacing:1.5px">BANNER RESOURCE CALCULATOR</div>
+          <h3 style="margin:4px 0 14px;font-size:20px">珠寶・招募券・金票保底規劃試算</h3>
+          <div class="grid-3" style="margin-bottom:16px">
+            <div>
+              <label style="display:block;font-size:12px;color:var(--steel);margin-bottom:6px">現有珠寶（每抽 300）</label>
+              <input type="number" id="calcGems" value="30000" min="0" step="300" style="width:100%;padding:10px 12px;background:#23252A;color:#F4F4F2;border:1px solid #4A4D57;font-size:15px;font-weight:700" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;color:var(--steel);margin-bottom:6px">高級招募券（彩票）</label>
+              <input type="number" id="calcTickets" value="20" min="0" step="1" style="width:100%;padding:10px 12px;background:#23252A;color:#F4F4F2;border:1px solid #4A4D57;font-size:15px;font-weight:700" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;color:var(--steel);margin-bottom:6px">黃金積分券（金票，200 張換 1 隻）</label>
+              <input type="number" id="calcGold" value="180" min="0" step="10" style="width:100%;padding:10px 12px;background:#23252A;color:#F4F4F2;border:1px solid #4A4D57;font-size:15px;font-weight:700" />
+            </div>
+          </div>
+          <div class="diag-strip" id="calcResult"></div>
+        </div>
+
+        <div class="section-subhead">
+          <h2>普通招募「願望清單」四大企業必放推薦</h2>
+        </div>
+        <div class="grid-2" id="wishlistGrid"></div>
+      </div>
+
+      <!-- Sub-panel 2: Squad Builder -->
+      <div class="sub-panel" data-panel="builder" style="display:none" id="squadBuilderAnchor">
+        <div class="squad-builder">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:#FF8B6E;letter-spacing:1.5px">TACTICAL SQUAD SIMULATOR</div>
+              <h3 style="margin:4px 0 0;font-size:20px">5 人編隊與爆裂循環即時診斷</h3>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-ghost" style="padding:8px 14px;font-size:13px" onclick="window.clearSquad()">清空隊伍</button>
+            </div>
+          </div>
+          <div class="squad-slots" id="squadSlots"></div>
+          <div class="diag-strip" id="squadDiag"></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-secondary)">提示：點擊上方任意位置即可從 230 位妮姬中自由替換，也可前往「關卡建議配置」分頁一鍵載入版本推薦陣容進行微調。</p>
+      </div>
+
+      <!-- Sub-panel 3: Meta Teams -->
+      <div class="sub-panel" data-panel="teams" style="display:none">
+        <div class="grid-2" id="metaTeamsGrid"></div>
+      </div>
+
+      <!-- Sub-panel 4: Endgame Research -->
+      <div class="sub-panel" data-panel="research" style="display:none">
+        <div class="grid-3" id="endgameGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 04 方舟機密檔案 ================= -->
+  <section class="page-section" id="page-archives">
+    <div class="container">
+      <div class="page-back-bar">
+        <button class="page-back-btn" onclick="window.nikkeGoBack()">← <span class="back-label">返回上一頁</span></button>
+      </div>
+      <div class="sg-header">
+        <div class="sg-dots"><span></span><span></span><span></span></div>
+        <div class="sg-title-row">
+          <div class="sg-pill">04 ARK ARCHIVES</div>
+          <div class="sg-subtitle">方舟機密檔案</div>
+        </div>
+        <p class="sg-desc">主線與活動故事記錄、完整歷史時間線整理、世界觀機密名詞與全收錄妮姬背景檔案檢索。</p>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tab="world">世界觀機密平板</button>
+        <button class="sub-tab" data-tab="storyguide">劇情與內容串聯解析</button>
+        <button class="sub-tab" data-tab="timeline">歷史時間線整理</button>
+        <button class="sub-tab" data-tab="stories">主線與重點活動</button>
+        <button class="sub-tab" data-tab="charlore">妮姬機密背景檢索</button>
+      </div>
+
+      <!-- Sub-panel 1: Classified Tablet Worldview -->
+      <div class="sub-panel" data-panel="world">
+        <div class="tablet-frame">
+          <div class="tablet-screen">
+            <div class="classified-bar">
+              <span>ARK CENTRAL GOVERNMENT // ACCESS LEVEL: COMMANDER</span>
+              <span class="classified-stamp">TOP SECRET // 方舟機密</span>
+              <span>RECORD VER. 2026.12</span>
+            </div>
+            <div class="lore-grid" id="worldGlossaryGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: 劇情與內容串聯解析（遊戲敘事受眾專區） -->
+      <div class="sub-panel" data-panel="storyguide" style="display:none">
+        <div class="command-banner" style="margin-bottom:20px">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:#FF556E;letter-spacing:1.5px">FOR NARRATIVE AUDIENCE // 零門檻重溫劇情指南</div>
+            <h3 style="margin:4px 0 0;font-size:20px">主線與大型活動最佳觀看串聯順序（非玩家也能無痛看懂）</h3>
+          </div>
+          <button class="btn-primary" onclick="window.nikkeNav('archives', 'charlore')">查閱 196 份繁中人物背景 →</button>
+        </div>
+        <div class="story-path" id="storyConnectionList"></div>
+      </div>
+
+      <!-- Sub-panel 2: Timeline -->
+      <div class="sub-panel" data-panel="timeline" style="display:none">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+          <button class="btn-outline active" data-tl-filter="全部">全部事件</button>
+          <button class="btn-outline" data-tl-filter="歷史紀元">歷史紀元</button>
+          <button class="btn-outline" data-tl-filter="重大活動">重大活動</button>
+          <button class="btn-outline" data-tl-filter="主線劇情">主線劇情</button>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+      </div>
+
+      <!-- Sub-panel 3: Story Arcs -->
+      <div class="sub-panel" data-panel="stories" style="display:none">
+        <div class="grid-2" id="storyArcsGrid"></div>
+      </div>
+
+      <!-- Sub-panel 4: Character Lore Search -->
+      <div class="sub-panel" data-panel="charlore" style="display:none">
+        <div class="dex-toolbar">
+          <input type="search" id="loreSearchInput" placeholder="搜尋妮姬名稱、部隊或背景故事關鍵字..." />
+          <span id="loreCount" style="font-size:13px;font-weight:700;color:var(--ink-muted)"></span>
+        </div>
+        <div class="grid-2" id="loreCharsGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Character Detail Modal ================= -->
+  <div class="modal-overlay" id="charModalOverlay">
+    <div class="char-modal">
+      <div class="char-modal-art">
+        <img id="modalArtImg" src="" alt="" />
+        <div class="art-switch">
+          <button class="active" data-art="full">全身立繪</button>
+          <button data-art="card">卡片圖</button>
+          <button data-art="avatar">頭像</button>
+        </div>
+      </div>
+      <div class="char-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= Squad Character Picker Modal ================= -->
+  <div class="modal-overlay" id="pickerModalOverlay">
+    <div class="picker-modal">
+      <div class="picker-head">
+        <input type="search" id="pickerSearch" placeholder="輸入角色名稱、屬性或企業快速挑選..." />
+        <select id="pickerBurst" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong)">
+          <option value="">全爆裂</option>
+          <option value="1">爆裂 I</option>
+          <option value="2">爆裂 II</option>
+          <option value="3">爆裂 III</option>
+        </select>
+        <button class="modal-close-btn" onclick="document.getElementById('pickerModalOverlay').classList.remove('open')">關閉</button>
+      </div>
+      <div class="picker-grid" id="pickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= Mobile Bottom Navigation (手機版底部固定導航列) ================= -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="手機版導航列">
+    <button class="mb-btn active" data-page="home">
+      <span class="mb-num">01</span>
+      <span class="mb-label">首頁</span>
+    </button>
+    <button class="mb-btn" data-page="training">
+      <span class="mb-num">02</span>
+      <span class="mb-label">訓練</span>
+    </button>
+    <button class="mb-btn" data-page="command">
+      <span class="mb-num">03</span>
+      <span class="mb-label">指揮室</span>
+    </button>
+    <button class="mb-btn" data-page="archives">
+      <span class="mb-num">04</span>
+      <span class="mb-label">檔案</span>
+    </button>
+    <button class="mb-btn" id="mbDexBtn" onclick="window.nikkeJumpDex()">
+      <span class="mb-num">🔍</span>
+      <span class="mb-label">圖鑑</span>
+    </button>
+  </nav>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>《勝利女神：妮姬》NIKKE SITE GUIDE 綜合攻略與資料庫</strong> — 離線完整版</div>
+      <div>資料整合自 Prydwen / Nikke-Synergy / Nikke-DB ｜ 共收錄 230 位角色與 672 張本地圖片</div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="assets/js/content-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
